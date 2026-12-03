@@ -1,49 +1,49 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Design-system colors from the GymDesk App Screens HTML.
+/// Barbell Therapy Gym-Themed Design System Colors (Forged Iron + Crimson Bull).
 class AppColors {
   AppColors._();
 
-  // Dark theme surfaces
-  static const Color bgDark = Color(0xFF17191C);
-  static const Color surfaceDark = Color(0xFF1F2226);
-  static const Color surfaceRaisedDark = Color(0xFF282C31);
-  static const Color borderDark = Color(0xFF32373D);
+  // Dark theme surfaces (Gym rubber-mat black & gunmetal steel)
+  static const Color bgDark = Color(0xFF0C0D10);
+  static const Color surfaceDark = Color(0xFF16181D);
+  static const Color surfaceRaisedDark = Color(0xFF20232B);
+  static const Color borderDark = Color(0xFF2D313B);
 
   // Light theme surfaces
-  static const Color bgLight = Color(0xFFFAF9F5);
+  static const Color bgLight = Color(0xFFF6F6F8);
   static const Color surfaceLight = Color(0xFFFFFFFF);
-  static const Color surfaceRaisedLight = Color(0xFFF1EFEA);
-  static const Color borderLight = Color(0xFFE2DDD5);
+  static const Color surfaceRaisedLight = Color(0xFFECEEF2);
+  static const Color borderLight = Color(0xFFDADDE5);
 
-  // Accent (Terracotta / Copper)
-  static const Color accent = Color(0xFFD98A5B);
-  static const Color accentHighlight = Color(0xFFE0966A);
-  static const Color onAccent = Color(0xFF17191C);
-  static const Color accentDarkContainer = Color(0xFF2A2420);
-  static const Color accentDarkBorder = Color(0xFF4A3A2E);
+  // Accent (Championship Crimson Red matching Barbell Therapy crest)
+  static const Color accent = Color(0xFFE53935);
+  static const Color accentHighlight = Color(0xFFFF5252);
+  static const Color onAccent = Color(0xFFFFFFFF);
+  static const Color accentDarkContainer = Color(0xFF291416);
+  static const Color accentDarkBorder = Color(0xFF5E2225);
 
   // Text
-  static const Color textPrimaryDark = Color(0xFFEEEAE3);
-  static const Color textSecondaryDark = Color(0xFFA5A199);
-  static const Color textMutedDark = Color(0xFF78746D);
+  static const Color textPrimaryDark = Color(0xFFF4F5F7);
+  static const Color textSecondaryDark = Color(0xFF9CA3AF);
+  static const Color textMutedDark = Color(0xFF6B7280);
 
-  static const Color textPrimaryLight = Color(0xFF1F2226);
-  static const Color textSecondaryLight = Color(0xFF6B6760);
+  static const Color textPrimaryLight = Color(0xFF111318);
+  static const Color textSecondaryLight = Color(0xFF5B616E);
 
-  // Status colors (matching HTML screens)
-  static const Color statusActive = Color(0xFF8DBB9A);
-  static const Color statusExpiring = Color(0xFFDDB872);
-  static const Color statusExpired = Color(0xFFDE8A82);
-  static const Color statusFrozen = Color(0xFF8DB0D0);
+  // Status colors (High-contrast athletic palette)
+  static const Color statusActive = Color(0xFF22C55E);
+  static const Color statusExpiring = Color(0xFFF59E0B);
+  static const Color statusExpired = Color(0xFFEF4444);
+  static const Color statusFrozen = Color(0xFF38BDF8);
   static const Color statusUpcoming = Color(0xFFA78BFA);
-  static const Color statusNoPlan = Color(0xFFA5A199);
+  static const Color statusNoPlan = Color(0xFF9CA3AF);
 
   // WhatsApp Message Preview
-  static const Color whatsappBubble = Color(0xFF22352C);
-  static const Color whatsappText = Color(0xFFE4EEE7);
+  static const Color whatsappBubble = Color(0xFF1B3328);
+  static const Color whatsappText = Color(0xFFE6F4EC);
 
-  /// Radius used by cards / sheets (14px from HTML design).
+  /// Radius used by cards / sheets.
   static const double radius = 14;
 
   /// Minimum tap target.

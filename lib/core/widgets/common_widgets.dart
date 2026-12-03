@@ -2,6 +2,41 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_colors.dart';
 
+/// Circular metallic-ringed Barbell Therapy crest badge.
+class BarbellCrest extends StatelessWidget {
+  const BarbellCrest({super.key, this.size = 42});
+
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        border: Border.all(color: AppColors.accent.withValues(alpha: 0.7), width: 1.5),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.accent.withValues(alpha: 0.25),
+            blurRadius: 10,
+            spreadRadius: 1,
+          ),
+        ],
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Image.asset(
+        'assets/images/barbell_logo.jpg',
+        fit: BoxFit.cover,
+        errorBuilder: (_, __, ___) => Container(
+          color: AppColors.surfaceRaisedDark,
+          child: Icon(Icons.fitness_center, color: AppColors.accent, size: size * 0.52),
+        ),
+      ),
+    );
+  }
+}
+
 /// Empty state with an icon and a one-line hint (spec 3).
 class EmptyState extends StatelessWidget {
   const EmptyState({

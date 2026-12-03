@@ -151,12 +151,14 @@ class _Header extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
+        const BarbellCrest(size: 46),
+        const SizedBox(width: 12),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                '$dateStr · $greeting',
+                '$dateStr · $greeting'.toUpperCase(),
                 style: AppTheme.cap(color: AppColors.textSecondaryDark),
               ),
               const SizedBox(height: 2),
@@ -333,43 +335,68 @@ class _MetricCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final stripeColor = dotColor ?? Theme.of(context).colorScheme.primary;
     return SectionCard(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      padding: EdgeInsets.zero,
       onTap: onTap,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Row(
-            children: [
-              if (dotColor != null) ...[
-                Container(
-                  width: 7,
-                  height: 7,
-                  margin: const EdgeInsets.only(right: 6),
-                  decoration: BoxDecoration(color: dotColor, shape: BoxShape.circle),
-                ),
-              ],
-              Text(
-                capLabel,
-                style: AppTheme.cap(color: dotColor != null ? AppColors.textPrimaryDark : AppColors.textSecondaryDark),
-              ),
-            ],
-          ),
-          Text(
-            value,
-            style: AppTheme.dsp(
-              fontSize: 36,
-              fontWeight: FontWeight.w600,
-              color: valueColor ?? AppColors.textPrimaryDark,
+          // Weight-plate top accent bar
+          Container(
+            height: 3,
+            decoration: BoxDecoration(
+              color: stripeColor,
+              borderRadius: const BorderRadius.vertical(top: Radius.circular(AppColors.radius)),
             ),
           ),
-          Text(
-            subtitle,
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w500,
-              color: subtitleColor ?? AppColors.textSecondaryDark,
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Row(
+                    children: [
+                      if (dotColor != null) ...[
+                        Container(
+                          width: 7,
+                          height: 7,
+                          margin: const EdgeInsets.only(right: 6),
+                          decoration: BoxDecoration(color: dotColor, shape: BoxShape.circle),
+                        ),
+                      ],
+                      Expanded(
+                        child: Text(
+                          capLabel,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTheme.cap(color: dotColor != null ? AppColors.textPrimaryDark : AppColors.textSecondaryDark),
+                        ),
+                      ),
+                    ],
+                  ),
+                  Text(
+                    value,
+                    style: AppTheme.dsp(
+                      fontSize: 34,
+                      fontWeight: FontWeight.w700,
+                      color: valueColor ?? AppColors.textPrimaryDark,
+                    ),
+                  ),
+                  Text(
+                    subtitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w500,
+                      color: subtitleColor ?? AppColors.textSecondaryDark,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ],

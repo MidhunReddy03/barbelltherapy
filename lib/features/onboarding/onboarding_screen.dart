@@ -340,7 +340,18 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Welcome to Barbell Therapy 👋', style: theme.textTheme.titleLarge),
+                  Row(
+                    children: [
+                      const BarbellCrest(size: 38),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          'Welcome to Barbell Therapy',
+                          style: theme.textTheme.titleLarge,
+                        ),
+                      ),
+                    ],
+                  ),
                   const SizedBox(height: 8),
                   Row(
                     children: List.generate(4, (i) {

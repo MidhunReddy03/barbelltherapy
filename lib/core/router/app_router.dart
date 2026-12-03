@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/web_themes.dart';
+import '../../core/widgets/common_widgets.dart';
 import '../../data/repositories/settings_repository.dart';
 
 import '../../features/auth_lock/lock_screen.dart';
@@ -178,16 +179,7 @@ class _WebSidebar extends StatelessWidget {
         children: [
           Row(
             children: [
-              Container(
-                width: 38,
-                height: 38,
-                decoration: BoxDecoration(
-                  color: preset.accent.withValues(alpha: 0.16),
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: preset.accent.withValues(alpha: 0.5)),
-                ),
-                child: Icon(Icons.fitness_center, color: preset.accent, size: 20),
-              ),
+              const BarbellCrest(size: 42),
               const SizedBox(width: 10),
               Expanded(
                 child: Column(

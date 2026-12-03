@@ -105,6 +105,6 @@ enum WebThemePreset {
     for (final p in WebThemePreset.values) {
       if (p.id == id) return p;
     }
-    return WebThemePreset.barbellForge;
+    return WebThemePreset.crimsonBull;
   }
 }

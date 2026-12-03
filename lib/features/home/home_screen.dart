@@ -283,22 +283,17 @@ class _StatGrid extends StatelessWidget {
     ];
 
     if (kIsWeb) {
-      return LayoutBuilder(
-        builder: (context, constraints) {
-          final cols = constraints.maxWidth >= 700 ? 4 : 2;
-          return GridView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: cols,
-              mainAxisSpacing: 12,
-              crossAxisSpacing: 12,
-              mainAxisExtent: 128,
-            ),
-            itemCount: cards.length,
-            itemBuilder: (_, i) => cards[i],
-          );
-        },
+      return GridView.builder(
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 2,
+          mainAxisSpacing: 12,
+          crossAxisSpacing: 12,
+          mainAxisExtent: 128,
+        ),
+        itemCount: cards.length,
+        itemBuilder: (_, i) => cards[i],
       );
     }
 

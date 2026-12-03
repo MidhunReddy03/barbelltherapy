@@ -110,6 +110,7 @@ class PlansScreen extends ConsumerWidget {
           PrimaryButton(
             label: 'Add plan',
             icon: Icons.add,
+            expanded: true,
             onPressed: () => _editPlanDialog(context, ref, repo, null),
           ),
           const SizedBox(height: 24),
@@ -185,6 +186,7 @@ class PlansScreen extends ConsumerWidget {
           PrimaryButton(
             label: 'Add add-on',
             icon: Icons.add,
+            expanded: true,
             onPressed: () => _editAddonDialog(context, ref, repo, null),
           ),
           const SizedBox(height: 24),

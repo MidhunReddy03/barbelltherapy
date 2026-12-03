@@ -10,6 +10,7 @@ import '../../core/widgets/common_widgets.dart';
 import '../../data/repositories/settings_repository.dart';
 
 import '../../features/auth_lock/lock_screen.dart';
+import '../../features/auth_lock/web_login_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/members/enroll/enroll_screen.dart';
 import '../../features/members/enroll/enroll_success.dart';
@@ -52,14 +53,22 @@ class AppShell extends ConsumerWidget {
               onSelectTheme: (p) => ref
                   .read(settingsRepositoryProvider)
                   .set(SettingKeys.webThemePreset, p.id),
+              onSignOut: () => ref.read(cloudSyncServiceProvider).disconnect(),
             ),
             Expanded(
               child: Container(
                 color: preset.bg,
                 alignment: Alignment.topCenter,
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 1080),
-                  child: shell,
+                  constraints: const BoxConstraints(maxWidth: 680),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      border: Border.symmetric(
+                        vertical: BorderSide(color: preset.border),
+                      ),
+                    ),
+                    child: shell,
+                  ),
                 ),
               ),
             ),
@@ -151,12 +160,14 @@ class _WebSidebar extends StatelessWidget {
     required this.preset,
     required this.gymName,
     required this.onSelectTheme,
+    required this.onSignOut,
   });
 
   final StatefulNavigationShell shell;
   final WebThemePreset preset;
   final String gymName;
   final ValueChanged<WebThemePreset> onSelectTheme;
+  final VoidCallback onSignOut;
 
   @override
   Widget build(BuildContext context) {
@@ -332,6 +343,21 @@ class _WebSidebar extends StatelessWidget {
               ),
             ),
           ],
+          const SizedBox(height: 12),
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              onPressed: onSignOut,
+              icon: const Icon(Icons.logout, size: 16),
+              label: const Text('Lock / Sign Out'),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: preset.textSecondary,
+                side: BorderSide(color: preset.border),
+                padding: const EdgeInsets.symmetric(vertical: 10),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+              ),
+            ),
+          ),
         ],
       ),
     );
@@ -403,6 +429,7 @@ class _NavItem extends StatelessWidget {
 
 final routerProvider = Provider<GoRouter>((ref) {
   final onboardingComplete = ref.watch(onboardingCompleteProvider);
+  final webAuthed = ref.watch(webAuthenticatedProvider);
   final lockEnabled = ref.watch(appLockEnabledProvider);
   final locked = ref.watch(lockedProvider);
 
@@ -411,18 +438,26 @@ final routerProvider = Provider<GoRouter>((ref) {
     debugLogDiagnostics: false,
     redirect: (context, state) {
       final location = state.matchedLocation;
+      if (kIsWeb && !webAuthed) {
+        return location == '/web-login' ? null : '/web-login';
+      }
       if (!onboardingComplete) {
         return location == '/onboarding' ? null : '/onboarding';
       }
       if (lockEnabled && locked) {
         return location == '/lock' ? null : '/lock';
       }
-      if (location == '/onboarding' || location == '/lock') {
+      if (location == '/web-login' || location == '/onboarding' || location == '/lock') {
         return '/home';
       }
       return null;
     },
     routes: [
+      GoRoute(
+        path: '/web-login',
+        name: 'webLogin',
+        builder: (context, state) => const WebLoginScreen(),
+      ),
       GoRoute(
         path: '/onboarding',
         name: 'onboarding',

@@ -207,9 +207,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   maxLines: 2,
                   decoration: const InputDecoration(labelText: 'Address'),
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 12),
                 PrimaryButton(
                   label: 'Save profile',
+                  expanded: true,
                   onPressed: _saveProfile,
                 ),
                 const SizedBox(height: 24),
@@ -232,16 +233,20 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
 
                 Text('Messages', style: theme.textTheme.titleMedium),
                 const SizedBox(height: 8),
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  title: const Text('Default message language'),
-                  subtitle: const Text(
-                      'Used for reminders when a member has no preference'),
-                  trailing: SegmentedButton<String>(
+                const Text('Default message language', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w500)),
+                const SizedBox(height: 2),
+                Text(
+                  'Used for reminders when a member has no preference',
+                  style: theme.textTheme.bodySmall,
+                ),
+                const SizedBox(height: 8),
+                SizedBox(
+                  width: double.infinity,
+                  child: SegmentedButton<String>(
                     showSelectedIcon: false,
                     segments: const [
-                      ButtonSegment(value: 'en', label: Text('EN')),
-                      ButtonSegment(value: 'te', label: Text('తె')),
+                      ButtonSegment(value: 'en', label: FittedBox(fit: BoxFit.scaleDown, child: Text('English', maxLines: 1))),
+                      ButtonSegment(value: 'te', label: FittedBox(fit: BoxFit.scaleDown, child: Text('తెలుగు', maxLines: 1))),
                     ],
                     selected: {lang == LanguageCode.te ? 'te' : 'en'},
                     onSelectionChanged: (s) async {
@@ -250,6 +255,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     },
                   ),
                 ),
+                const SizedBox(height: 8),
                 ListTile(
                   contentPadding: EdgeInsets.zero,
                   title: const Text('Message templates'),

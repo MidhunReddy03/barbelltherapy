@@ -135,6 +135,13 @@ final onboardingCompleteProvider = Provider<bool>((ref) {
   return map[SettingKeys.onboardingComplete] == '1';
 });
 
+final webAuthenticatedProvider = Provider<bool>((ref) {
+  final map = ref.watch(settingsMapProvider).value ?? const {};
+  final enabled = map[SettingKeys.syncEnabled] == '1';
+  final ws = map[SettingKeys.syncWorkspaceId] ?? '';
+  return enabled && ws.isNotEmpty;
+});
+
 final gymNameProvider = Provider<String>((ref) {
   final map = ref.watch(settingsMapProvider).value ?? const {};
   return map[SettingKeys.gymName] ?? 'Barbell Therapy';
